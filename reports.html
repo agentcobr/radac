@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Reports</title></head>
+<body>
+<h2>Reports</h2>
+<p>Your permission: {{ permission }}</p>
+{% if permission == 'full' %}
+  <p>Full reports with edit options.</p>
+{% else %}
+  <p>Read-only reports (limited access).</p>
+{% endif %}
+<a href="/dashboard">Back</a>
+</body>
+</html>

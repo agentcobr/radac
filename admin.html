@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Panel</title></head>
+<body>
+<h2>Admin Panel</h2>
+<p>Global threat level: <strong>{{ threat_level }}</strong></p>
+<form method="post" action="/set_threat">
+  <select name="threat">
+    <option value="normal">Normal</option>
+    <option value="elevated">Elevated</option>
+    <option value="critical">Critical</option>
+  </select>
+  <button type="submit">Update</button>
+</form>
+<h3>Recent Access Logs</h3>
+<table border="1">
+  <tr><th>Time</th><th>User</th><th>Decision</th><th>Permission</th><th>Risk Score</th><th>Risk Level</th></tr>
+  {% for log in logs %}
+  <tr>
+    <td>{{ log.timestamp }}</td><td>{{ log.username }}</td><td>{{ log.decision }}</td>
+    <td>{{ log.permission_granted }}</td><td>{{ log.risk_score }}</td><td>{{ log.risk_level }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="/dashboard">Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+<h2>Dashboard</h2>
+<p>Risk score: {{ "%.2f"|format(risk_score) }} (level: {{ risk_level }})</p>
+<p>Permission: <strong>{{ permission }}</strong></p>
+{% if permission == 'full' %}
+  <p>✅ FULL access: all features enabled.</p>
+  <p><a href="/admin">Admin</a> | <a href="/reports">Reports</a></p>
+{% elif permission == 'limited' %}
+  <p>⚠️ LIMITED access: read-only.</p>
+  <p><a href="/reports">Reports</a></p>
+{% else %}
+  <p>🔒 MINIMAL access: basic info only.</p>
+{% endif %}
+<p><a href="/logout">Logout</a></p>
+</body>
+</html>
